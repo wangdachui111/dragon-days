@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#211a32">
-<title>Dragon Days · 龙娘与你 v0.26</title>
+<title>Dragon Days · 龙娘与你 v0.27</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#171326;color:#f8f1ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
@@ -13,7 +13,7 @@ body{display:flex;justify-content:center}
 .portrait-wrap{position:absolute;inset:0;overflow:hidden;transform-origin:50% 75%;animation:idleFloat 5.2s ease-in-out infinite}
 .character{height:100%;width:100%;object-fit:contain;object-position:center center;user-select:none;-webkit-user-drag:none;transition:filter .35s ease,transform .35s ease;animation:softBreath 4.8s ease-in-out infinite}
 .aura{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#d8c6ff22,transparent 58%);mix-blend-mode:screen;animation:auraPulse 4s ease-in-out infinite}
-.face-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.face-overlay{position:absolute;left:50%;top:0;width:auto;height:100%;max-width:100%;aspect-ratio:864 / 1536;transform:translateX(-50%);pointer-events:none;overflow:visible}
 .cheek-blush,.happy-mouth,.sleepy-lids{opacity:0;transition:opacity .25s ease}
 .stage.mood-shy .cheek-blush{opacity:1}
 .stage.mood-happy .happy-mouth{opacity:.9}.stage.mood-happy.talking .happy-mouth{opacity:0}
@@ -88,7 +88,7 @@ details{padding:6px;margin-top:4px}
 @media(min-height:850px){.stage{flex-basis:55%}}
 @media(prefers-reduced-motion:reduce){.portrait-wrap,.character,.aura{animation:none!important}}
 </style></head><body><main class="app">
-<header class="top"><strong>🐉 DRAGON DAYS</strong><span>龙娘 · Supabase 连接版 v0.26</span></header>
+<header class="top"><strong>🐉 DRAGON DAYS</strong><span>龙娘 · Supabase 连接版 v0.27</span></header>
 <section class="stage" id="stage"><div class="portrait-wrap" id="portraitWrap"><img class="character" id="character" src="dragon_girl_original.jpg" alt="龙娘立绘"><div class="aura"></div>
 <svg class="face-overlay" viewBox="0 0 864 1536" aria-hidden="true">
  <g class="blink-lids">
@@ -121,16 +121,32 @@ details{padding:6px;margin-top:4px}
 <button id="save">保存连接设置</button>
 <p class="small">这里只填写 Supabase 的 Publishable key（或旧版 anon 公钥），用于 apikey 请求头。不要填写 Secret key、service_role 或 DeepSeek API Key。公钥保存在本机浏览器，不会写入仓库文件。</p>
 </div></details>
-<p class="small">v0.26 优化手机布局：角色展示区固定在上方并优先显示脸部与上半身；聊天记录独立滚动，输入框留在聊天面板内，避免发送消息时只看到腿部。Supabase 地址已修正为官方确认的项目地址。Live2D、自然眨眼和口型同步仍未完成。</p>
+<p class="small">v0.27 优化手机布局：角色展示区固定在上方并优先显示脸部与上半身；聊天记录独立滚动，输入框留在聊天面板内，避免发送消息时只看到腿部。Supabase 地址已修正为官方确认的项目地址。Live2D、自然眨眼和口型同步仍未完成。</p>
 </section></main>
 <script>
 const $=s=>document.querySelector(s),HK="dragon-days-history-v016";
 const DEFAULT_ENDPOINT='https://drgzippkzpqntqkuirwa.supabase.co/functions/v1/dragon-chat';
 const localReplies={happy:"看到你我就开心起来啦！✨",shy:"欸……突然这样夸我，会害羞的。",sleepy:"唔……让我靠一会儿，好不好？",calm:"我在这里，慢慢说给我听吧。"};
+function speechText(t){
+ return String(t)
+  .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu," ")
+  .replace(/\uFE0F|\u200D/g,"")
+  .replace(/[✦✧♡♥★☆♪♫☾☀︎]/g," ")
+  .replace(/\s+/g," ").trim();
+}
+let cachedVoices=[];
+function refreshVoices(){if("speechSynthesis"in window)cachedVoices=speechSynthesis.getVoices()||[]}
+if("speechSynthesis"in window){refreshVoices();speechSynthesis.onvoiceschanged=refreshVoices}
+function chooseChineseVoice(){
+ const zh=cachedVoices.filter(v=>/^zh([-_]|$)/i.test(v.lang)||/Chinese|中文|普通话|Ting.?Ting|Mei.?Jia|Sin.?ji/i.test(v.name));
+ return zh.find(v=>/Ting.?Ting|Mei.?Jia|Sin.?ji|Premium|Enhanced|Natural/i.test(v.name))||zh.find(v=>/zh-CN/i.test(v.lang))||zh[0]||null;
+}
 function speak(t){
  if(!$("#voice").checked||!("speechSynthesis"in window))return;
+ const clean=speechText(t);if(!clean)return;
  speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.94;u.pitch=1.12;
+ const u=new SpeechSynthesisUtterance(clean);u.lang="zh-CN";u.rate=.9;u.pitch=1.04;u.volume=1;
+ const voice=chooseChineseVoice();if(voice)u.voice=voice;
  const stage=$("#stage");let boundaryTimer=null;
  u.onstart=()=>{stage.classList.add("talking")};
  u.onboundary=()=>{stage.classList.add("speech-boundary");clearTimeout(boundaryTimer);boundaryTimer=setTimeout(()=>stage.classList.remove("speech-boundary"),115)};
