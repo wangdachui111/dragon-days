@@ -2,40 +2,69 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#211a32">
-<title>Dragon Days · 龙娘与你 v0.18</title>
+<title>Dragon Days · 龙娘与你 v0.21</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:#171326;color:#f8f1ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
 body{display:flex;justify-content:center}
 .app{width:100%;max-width:620px;height:100vh;height:100dvh;min-height:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);display:flex;flex-direction:column;gap:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#59476f,#211a32 72%)}
 .top{flex:0 0 30px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#e7d9fa;padding:2px 3px}
-.stage{position:relative;flex:1 1 auto;min-height:170px;max-height:46dvh;border:1px solid #8b76a7;border-radius:22px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.character{height:100%;width:100%;object-fit:cover;object-position:center 15%;user-select:none;-webkit-user-drag:none;transition:transform .35s ease}
-.bubble{position:absolute;top:9px;left:4%;width:92%;min-height:42px;padding:9px 12px;border-radius:16px;background:#fffffff2;color:#44364f;text-align:center;font-size:14px;line-height:1.35;box-shadow:0 5px 18px #20132a24;pointer-events:none}
+.stage{position:relative;flex:0 0 51%;min-height:0;max-height:none;border:1px solid #8b76a7;border-radius:22px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.portrait-wrap{position:absolute;inset:0;overflow:hidden;transform-origin:50% 75%;animation:idleFloat 5.2s ease-in-out infinite}
+.character{height:100%;width:100%;object-fit:contain;object-position:center center;user-select:none;-webkit-user-drag:none;transition:filter .35s ease,transform .35s ease;animation:softBreath 4.8s ease-in-out infinite}
+.aura{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#d8c6ff22,transparent 58%);mix-blend-mode:screen;animation:auraPulse 4s ease-in-out infinite}
+.motion{position:absolute;left:10px;bottom:8px;padding:5px 9px;border-radius:99px;background:#211a32bd;color:#eee1ff;font-size:10px;pointer-events:none}
+.stage.talking .portrait-wrap{animation:talkBounce .65s ease-in-out infinite alternate}
+.stage.talking .aura{background:radial-gradient(ellipse at 50% 32%,#e9d8ff66,transparent 62%)}
+.stage.reacting .portrait-wrap{animation:reactPop .55s ease-out}
+.stage.mood-happy .character{filter:saturate(1.12) brightness(1.04)}
+.stage.mood-shy .character{filter:saturate(1.08) sepia(.05)}
+.stage.mood-sleepy .character{filter:brightness(.94) saturate(.86)}
+@keyframes idleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes softBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.008)}}
+@keyframes auraPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes talkBounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-2px) scale(1.006)}}
+@keyframes reactPop{0%{transform:scale(1)}45%{transform:scale(1.025) translateY(-5px)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.portrait-wrap,.character,.aura{animation:none!important}}
+.bubble{position:relative;top:auto;left:auto;width:100%;flex:0 0 auto;min-height:0;max-height:2.8em;overflow-y:auto;margin:0 0 8px;padding:8px 11px;border-radius:13px;background:#fffffff2;color:#44364f;text-align:center;font-size:12px;line-height:1.5;box-shadow:0 3px 12px #20132a20;overflow-wrap:anywhere;scrollbar-width:thin}
 .mood{position:absolute;right:9px;bottom:8px;padding:5px 9px;border-radius:99px;background:#211a32bd;color:#fff;font-size:11px}
-.panel{flex:0 0 auto;max-height:49dvh;min-height:0;border:1px solid #806b9a;border-radius:18px;padding:9px;background:#ffffff0c;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.panel{flex:1 1 0;max-height:none;min-height:0;border:1px solid #806b9a;border-radius:18px;padding:8px;background:#ffffff0c;overflow:hidden;overscroll-behavior:contain;display:flex;flex-direction:column}
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .row button,.send,.minor,.config button{border:1px solid #a78bc4;background:#3a2e4c;color:#fff;border-radius:12px;padding:8px 10px;font-size:13px}
 button:active{transform:scale(.97);background:#6a5485}
-.history{height:clamp(76px,12dvh,112px);max-height:112px;overflow:auto;margin-top:8px;padding:7px;border-radius:12px;background:#120e1d66;display:flex;flex-direction:column;gap:5px;overscroll-behavior:contain}
+.history{height:auto;flex:1 1 auto;min-height:52px;max-height:none;overflow:auto;margin-top:7px;padding:7px;border-radius:12px;background:#120e1d66;display:flex;flex-direction:column;gap:5px;overscroll-behavior:contain}
 .msg{font-size:12px;line-height:1.35;padding:7px 9px;border-radius:11px;max-width:88%;overflow-wrap:anywhere}
 .me{align-self:flex-end;background:#796292}.her{align-self:flex-start;background:#f4edf9;color:#44364f}
-.chat{display:flex;gap:6px;margin-top:8px;position:sticky;bottom:0;background:#2a203b;padding:2px 0}
+.chat{display:flex;flex:0 0 auto;gap:6px;margin-top:7px;position:relative;bottom:auto;background:#2a203b;padding:2px 0}
 .chat input{min-width:0;flex:1;border:1px solid #9b85b3;border-radius:12px;padding:10px;background:#fff;color:#30243c;font-size:15px}
-.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:#eadff5;margin-top:7px}
+.toggle{display:flex;flex:0 0 auto;align-items:center;gap:8px;font-size:11px;color:#eadff5;margin-top:5px}
 .toggle input{width:18px;height:18px;accent-color:#bda1dc}
-.status{font-size:11px;color:#d9c8ea;margin:6px 2px 0;min-height:15px}
+.status{flex:0 0 auto;font-size:10px;color:#d9c8ea;margin:4px 2px 0;min-height:13px}
 details{border:1px solid #806b9a;border-radius:13px;padding:8px;background:#ffffff0c;margin-top:6px}
 summary{font-size:12px;color:#f0e5fb;cursor:pointer}
 .config{display:flex;flex-direction:column;gap:7px;margin-top:9px}
 .config label{font-size:11px;color:#d7c7e6}
 .config input{width:100%;border:1px solid #9b85b3;border-radius:10px;padding:10px;background:#fff;color:#30243c;font-size:13px}
 .small{font-size:10px;color:#c9b9da;line-height:1.4;margin:6px 2px 0}
-@media(max-height:700px){.app{gap:6px}.stage{min-height:145px}.panel{max-height:51dvh;padding:7px}.history{height:72px}.row button{padding:7px 8px}.bubble{font-size:13px}}
+@media(max-height:760px){
+.app{gap:6px}.top{flex-basis:26px;font-size:12px}
+.stage{flex-basis:46%}
+.panel{padding:7px}
+.history{min-height:42px}
+.row button{padding:6px 8px;font-size:12px}
+.chat input{padding:8px;font-size:14px}
+.chat button{padding:7px 9px}
+.bubble{font-size:11px;margin-bottom:6px}
+.panel>.small{display:none}
+details{padding:6px;margin-top:4px}
+}
+@media(min-height:850px){.stage{flex-basis:55%}}
+@media(prefers-reduced-motion:reduce){.portrait-wrap,.character,.aura{animation:none!important}}
 </style></head><body><main class="app">
-<header class="top"><strong>🐉 DRAGON DAYS</strong><span>龙娘 · Supabase 连接版 v0.18</span></header>
-<section class="stage"><img class="character" id="character" src="dragon_girl_original.jpg" alt="龙娘原始立绘"><div class="bubble" id="bubble">亲爱的，你来啦。今天想和我聊些什么？💜</div><div class="mood" id="mood">心情：温柔</div></section>
+<header class="top"><strong>🐉 DRAGON DAYS</strong><span>龙娘 · Supabase 连接版 v0.21</span></header>
+<section class="stage" id="stage"><div class="portrait-wrap" id="portraitWrap"><img class="character" id="character" src="dragon_girl_original.jpg" alt="龙娘立绘"><div class="aura"></div></div><div class="mood" id="mood">心情：温柔</div><div class="motion" id="motion">✦ 待机中</div></section>
 <section class="panel">
+<div class="bubble" id="bubble">亲爱的，你来啦。今天想和我聊些什么？💜</div>
 <div class="row"><button data-mood="happy">😊 开心</button><button data-mood="shy">☺️ 害羞</button><button data-mood="sleepy">😴 困倦</button><button data-mood="calm">💜 温柔</button><button id="touch">✋ 摸摸头</button></div>
 <div class="history" id="history"><div class="msg her">龙娘：我会在这里听你说话。💜</div></div>
 <div class="chat"><input id="msg" maxlength="1200" placeholder="和龙娘说点什么…"><button class="send" id="send">发送</button><button class="minor" id="clear">清空</button></div>
@@ -47,14 +76,16 @@ summary{font-size:12px;color:#f0e5fb;cursor:pointer}
 <button id="save">保存连接设置</button>
 <p class="small">这里只填写 Supabase 的 Publishable key（或旧版 anon 公钥），用于 apikey 请求头。不要填写 Secret key、service_role 或 DeepSeek API Key。公钥保存在本机浏览器，不会写入仓库文件。</p>
 </div></details>
-<p class="small">v0.18 优化手机布局：角色展示区固定在上方并优先显示脸部与上半身；聊天记录独立滚动，输入框留在聊天面板内，避免发送消息时只看到腿部。Supabase 地址已修正为官方确认的项目地址。Live2D、自然眨眼和口型同步仍未完成。</p>
+<p class="small">v0.21 优化手机布局：角色展示区固定在上方并优先显示脸部与上半身；聊天记录独立滚动，输入框留在聊天面板内，避免发送消息时只看到腿部。Supabase 地址已修正为官方确认的项目地址。Live2D、自然眨眼和口型同步仍未完成。</p>
 </section></main>
 <script>
 const $=s=>document.querySelector(s),HK="dragon-days-history-v016";
 const DEFAULT_ENDPOINT='https://drgzippkzpqntqkuirwa.supabase.co/functions/v1/dragon-chat';
 const localReplies={happy:"看到你我就开心起来啦！✨",shy:"欸……突然这样夸我，会害羞的。",sleepy:"唔……让我靠一会儿，好不好？",calm:"我在这里，慢慢说给我听吧。"};
 function speak(t){if(!$("#voice").checked||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.94;u.pitch=1.12;speechSynthesis.speak(u)}
-function say(t){$("#bubble").textContent=t;speak(t)}
+let talkTimer=null;
+function say(t){$("#bubble").textContent=t;const stage=$("#stage");stage.classList.remove("talking");void stage.offsetWidth;stage.classList.add("talking");clearTimeout(talkTimer);talkTimer=setTimeout(()=>stage.classList.remove("talking"),Math.min(5200,Math.max(1200,t.length*75)));speak(t)}
+function react(){const s=$("#stage");s.classList.remove("reacting");void s.offsetWidth;s.classList.add("reacting");setTimeout(()=>s.classList.remove("reacting"),650)}
 function add(role,t){const d=document.createElement("div");d.className="msg "+(role==="me"?"me":"her");d.textContent=(role==="me"?"你：":"龙娘：")+t;$("#history").appendChild(d);$("#history").scrollTop=$("#history").scrollHeight;try{localStorage.setItem(HK,JSON.stringify([...$("#history").children].map(x=>({r:x.classList.contains("me")?"me":"her",t:x.textContent.replace(/^(你：|龙娘：)/,"")})).slice(-40)))}catch(e){}}
 function load(){try{const a=JSON.parse(localStorage.getItem(HK)||"[]");if(a.length){$("#history").innerHTML="";a.forEach(x=>{const d=document.createElement("div");d.className="msg "+x.r;d.textContent=(x.r==="me"?"你：":"龙娘：")+x.t;$("#history").appendChild(d)})}}catch(e){}}
 function endpoint(){return $("#endpoint").value.trim()||DEFAULT_ENDPOINT}
@@ -62,8 +93,8 @@ function loadConf(){try{const saved=localStorage.getItem("dragon-days-endpoint-v
 $("#save").onclick=()=>{const url=endpoint(),key=$("#publishableKey").value.trim();if(!/^https:\/\//i.test(url)){alert("函数地址必须使用 HTTPS");return}if(!key){alert("请填写 Supabase Publishable key（sb_publishable_...）");return}try{localStorage.setItem("dragon-days-endpoint-v016",url);localStorage.setItem("dragon-days-publishable-key",key)}catch(e){}$("#status").textContent="连接设置已保存在本机，可以发送测试消息"};
 async function send(){const msg=$("#msg").value.trim();if(!msg)return;const url=endpoint(),key=$("#publishableKey").value.trim();$("#msg").value="";add("me",msg);$("#send").disabled=true;$("#status").textContent="龙娘正在思考…";try{if(!url)throw new Error("尚未设置 Supabase 函数地址");if(!key)throw new Error("请先在 AI 连接设置中填写并保存 Supabase Publishable key");const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify({message:msg})});let data={};try{data=await r.json()}catch(e){throw new Error("后端返回的不是有效 JSON")};if(!r.ok)throw new Error(data.error||"请求失败 "+r.status);if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("后端没有返回有效的 reply 字段");say(data.reply.trim());add("her",data.reply.trim());$("#status").textContent="Supabase 已连接 · 回复成功"}catch(e){const fallback="我暂时没能收到后端回复。检查函数地址、Supabase 日志和跨域设置后再试试。💜";say(fallback);add("her",fallback);$("#status").textContent="连接失败："+e.message}finally{$("#send").disabled=false}}
 $("#send").onclick=send;$("#msg").onkeydown=e=>{if(e.key==="Enter")send()};
-document.querySelectorAll("[data-mood]").forEach(b=>b.onclick=()=>{const m=b.dataset.mood;$("#mood").textContent="心情："+({happy:"开心",shy:"害羞",sleepy:"困倦",calm:"温柔"}[m]);say(localReplies[m]);add("her",localReplies[m]);$("#character").style.transform=m==="happy"?"translateY(-5px) scale(1.008)":m==="shy"?"rotate(-.35deg)":m==="sleepy"?"translateY(3px)":""});
-let touches=0;$("#touch").onclick=()=>{touches++;$("#character").animate([{transform:"translateY(0)"},{transform:"translateY(-9px)"},{transform:"translateY(0)"}],{duration:420});const t=["嗯？是在摸我的头吗？好舒服……💜","嘿嘿，再摸一下也可以哦。","我会把这份温柔记住的。"][touches%3];say(t);add("her",t)};
+document.querySelectorAll("[data-mood]").forEach(b=>b.onclick=()=>{const m=b.dataset.mood;const s=$("#stage");s.classList.remove("mood-happy","mood-shy","mood-sleepy");if(m!=="calm")s.classList.add("mood-"+m);$("#mood").textContent="心情："+({happy:"开心",shy:"害羞",sleepy:"困倦",calm:"温柔"}[m]);$("#motion").textContent=({happy:"✦ 开心地晃了晃",shy:"♡ 有点害羞",sleepy:"☾ 慢慢打哈欠",calm:"✧ 温柔待机"}[m]);react();say(localReplies[m]);add("her",localReplies[m])});
+let touches=0;$("#touch").onclick=()=>{touches++;react();$("#motion").textContent="♡ 被摸摸头啦";const t=["嗯？是在摸我的头吗？好舒服……💜","嘿嘿，再摸一下也可以哦。","我会把这份温柔记住的。"][touches%3];say(t);add("her",t)};
 $("#clear").onclick=()=>{if(confirm("清空本机对话记录？")){$("#history").innerHTML="";localStorage.removeItem(HK);say("好啦，我们重新开始聊天吧。💜")}};
 $("#voice").onchange=()=>{if(!$("#voice").checked&&"speechSynthesis"in window)speechSynthesis.cancel()};
 load();loadConf();
