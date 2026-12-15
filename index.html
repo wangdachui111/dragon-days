@@ -2,51 +2,63 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#211a32">
-<title>Dragon Days · 龙娘与你 v0.17</title>
+<title>Dragon Days · 龙娘与你 v0.18</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#171326;color:#f8f1ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}body{display:flex;justify-content:center}
-.app{width:100%;max-width:620px;min-height:100svh;padding:12px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(ellipse at 50% 28%,#59476f,#211a32 72%)}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#e7d9fa;padding:5px 3px}
-.stage{position:relative;flex:1;min-height:370px;height:53svh;max-height:670px;border:1px solid #8b76a7;border-radius:22px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.character{height:100%;width:100%;object-fit:contain;object-position:center bottom;user-select:none;-webkit-user-drag:none;transition:transform .35s ease}
-.bubble{position:absolute;top:12px;left:4%;width:92%;min-height:52px;padding:12px 15px;border-radius:18px;background:#fff;color:#44364f;text-align:center;font-size:15px;line-height:1.4;box-shadow:0 5px 18px #20132a24;pointer-events:none}
-.mood{position:absolute;right:10px;bottom:10px;padding:6px 10px;border-radius:99px;background:#211a32bd;color:#fff;font-size:12px}
-.panel{border:1px solid #806b9a;border-radius:18px;padding:11px;background:#ffffff0c}.row{display:flex;gap:7px;flex-wrap:wrap}
-.row button,.send,.minor,.config button{border:1px solid #a78bc4;background:#3a2e4c;color:#fff;border-radius:12px;padding:9px 11px;font-size:13px}
-button:active{transform:scale(.97);background:#6a5485}.chat{display:flex;gap:7px;margin-top:9px}.chat input{min-width:0;flex:1;border:1px solid #9b85b3;border-radius:12px;padding:11px;background:#fff;color:#30243c;font-size:15px}
-.toggle{display:flex;align-items:center;gap:8px;font-size:13px;color:#eadff5;margin-top:9px}.toggle input{width:19px;height:19px;accent-color:#bda1dc}
-.history{max-height:105px;overflow:auto;margin-top:9px;padding:8px;border-radius:12px;background:#120e1d66;display:flex;flex-direction:column;gap:6px}
-.msg{font-size:12px;line-height:1.4;padding:7px 9px;border-radius:11px;max-width:88%;overflow-wrap:anywhere}.me{align-self:flex-end;background:#796292}.her{align-self:flex-start;background:#f4edf9;color:#44364f}
-.status{font-size:11px;color:#d9c8ea;margin:7px 2px 0;min-height:16px}details{border:1px solid #806b9a;border-radius:15px;padding:10px;background:#ffffff0c}summary{font-size:13px;color:#f0e5fb;cursor:pointer}
-.config{display:flex;flex-direction:column;gap:7px;margin-top:10px}.config label{font-size:11px;color:#d7c7e6}.config input{width:100%;border:1px solid #9b85b3;border-radius:10px;padding:10px;background:#fff;color:#30243c;font-size:13px}
-.small{font-size:10px;color:#c9b9da;line-height:1.45;margin:7px 2px 0}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#171326;color:#f8f1ff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overflow:hidden}
+body{display:flex;justify-content:center}
+.app{width:100%;max-width:620px;height:100vh;height:100dvh;min-height:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);display:flex;flex-direction:column;gap:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#59476f,#211a32 72%)}
+.top{flex:0 0 30px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#e7d9fa;padding:2px 3px}
+.stage{position:relative;flex:1 1 auto;min-height:170px;max-height:46dvh;border:1px solid #8b76a7;border-radius:22px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.character{height:100%;width:100%;object-fit:cover;object-position:center 15%;user-select:none;-webkit-user-drag:none;transition:transform .35s ease}
+.bubble{position:absolute;top:9px;left:4%;width:92%;min-height:42px;padding:9px 12px;border-radius:16px;background:#fffffff2;color:#44364f;text-align:center;font-size:14px;line-height:1.35;box-shadow:0 5px 18px #20132a24;pointer-events:none}
+.mood{position:absolute;right:9px;bottom:8px;padding:5px 9px;border-radius:99px;background:#211a32bd;color:#fff;font-size:11px}
+.panel{flex:0 0 auto;max-height:49dvh;min-height:0;border:1px solid #806b9a;border-radius:18px;padding:9px;background:#ffffff0c;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row button,.send,.minor,.config button{border:1px solid #a78bc4;background:#3a2e4c;color:#fff;border-radius:12px;padding:8px 10px;font-size:13px}
+button:active{transform:scale(.97);background:#6a5485}
+.history{height:clamp(76px,12dvh,112px);max-height:112px;overflow:auto;margin-top:8px;padding:7px;border-radius:12px;background:#120e1d66;display:flex;flex-direction:column;gap:5px;overscroll-behavior:contain}
+.msg{font-size:12px;line-height:1.35;padding:7px 9px;border-radius:11px;max-width:88%;overflow-wrap:anywhere}
+.me{align-self:flex-end;background:#796292}.her{align-self:flex-start;background:#f4edf9;color:#44364f}
+.chat{display:flex;gap:6px;margin-top:8px;position:sticky;bottom:0;background:#2a203b;padding:2px 0}
+.chat input{min-width:0;flex:1;border:1px solid #9b85b3;border-radius:12px;padding:10px;background:#fff;color:#30243c;font-size:15px}
+.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:#eadff5;margin-top:7px}
+.toggle input{width:18px;height:18px;accent-color:#bda1dc}
+.status{font-size:11px;color:#d9c8ea;margin:6px 2px 0;min-height:15px}
+details{border:1px solid #806b9a;border-radius:13px;padding:8px;background:#ffffff0c;margin-top:6px}
+summary{font-size:12px;color:#f0e5fb;cursor:pointer}
+.config{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.config label{font-size:11px;color:#d7c7e6}
+.config input{width:100%;border:1px solid #9b85b3;border-radius:10px;padding:10px;background:#fff;color:#30243c;font-size:13px}
+.small{font-size:10px;color:#c9b9da;line-height:1.4;margin:6px 2px 0}
+@media(max-height:700px){.app{gap:6px}.stage{min-height:145px}.panel{max-height:51dvh;padding:7px}.history{height:72px}.row button{padding:7px 8px}.bubble{font-size:13px}}
 </style></head><body><main class="app">
-<header class="top"><strong>🐉 DRAGON DAYS</strong><span>龙娘 · Supabase 连接版 v0.17</span></header>
+<header class="top"><strong>🐉 DRAGON DAYS</strong><span>龙娘 · Supabase 连接版 v0.18</span></header>
 <section class="stage"><img class="character" id="character" src="dragon_girl_original.jpg" alt="龙娘原始立绘"><div class="bubble" id="bubble">亲爱的，你来啦。今天想和我聊些什么？💜</div><div class="mood" id="mood">心情：温柔</div></section>
 <section class="panel">
 <div class="row"><button data-mood="happy">😊 开心</button><button data-mood="shy">☺️ 害羞</button><button data-mood="sleepy">😴 困倦</button><button data-mood="calm">💜 温柔</button><button id="touch">✋ 摸摸头</button></div>
 <div class="history" id="history"><div class="msg her">龙娘：我会在这里听你说话。💜</div></div>
 <div class="chat"><input id="msg" maxlength="1200" placeholder="和龙娘说点什么…"><button class="send" id="send">发送</button><button class="minor" id="clear">清空</button></div>
 <label class="toggle"><input id="voice" type="checkbox"> 开启语音回复（默认关闭）</label>
-<div class="status" id="status">连接状态：等待配置 Cloudflare Worker</div>
+<div class="status" id="status">已预填 Supabase 地址；请填写 Publishable key</div>
 <details><summary>⚙️ AI 连接设置</summary><div class="config">
-<label>Supabase Edge Function 地址</label><input id="endpoint" type="url" value="https://drgzipppkzpqntqkuirwa.supabase.co/functions/v1/dragon-chat" placeholder="https://项目.supabase.co/functions/v1/dragon-chat">
+<label>Supabase Edge Function 地址</label><input id="endpoint" type="url" value="https://drgzippkzpqntqkuirwa.supabase.co/functions/v1/dragon-chat" placeholder="https://项目.supabase.co/functions/v1/dragon-chat">
 <label>Supabase Publishable key（公开客户端密钥）</label><input id="publishableKey" type="password" autocomplete="off" placeholder="粘贴 sb_publishable_... 公钥">
 <button id="save">保存连接设置</button>
 <p class="small">这里只填写 Supabase 的 Publishable key（或旧版 anon 公钥），用于 apikey 请求头。不要填写 Secret key、service_role 或 DeepSeek API Key。公钥保存在本机浏览器，不会写入仓库文件。</p>
 </div></details>
-<p class="small">v0.17 在 v0.16 基础上增加 Supabase Publishable key 设置，并在请求中发送 apikey 请求头。密钥仅保存在当前浏览器 localStorage，不写入仓库。原始立绘与聊天交互保留。Live2D、自然眨眼和口型同步仍未完成。</p>
+<p class="small">v0.18 优化手机布局：角色展示区固定在上方并优先显示脸部与上半身；聊天记录独立滚动，输入框留在聊天面板内，避免发送消息时只看到腿部。Supabase 地址已修正为官方确认的项目地址。Live2D、自然眨眼和口型同步仍未完成。</p>
 </section></main>
 <script>
 const $=s=>document.querySelector(s),HK="dragon-days-history-v016";
-const DEFAULT_ENDPOINT='https://drgzipppkzpqntqkuirwa.supabase.co/functions/v1/dragon-chat';
+const DEFAULT_ENDPOINT='https://drgzippkzpqntqkuirwa.supabase.co/functions/v1/dragon-chat';
 const localReplies={happy:"看到你我就开心起来啦！✨",shy:"欸……突然这样夸我，会害羞的。",sleepy:"唔……让我靠一会儿，好不好？",calm:"我在这里，慢慢说给我听吧。"};
 function speak(t){if(!$("#voice").checked||!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.94;u.pitch=1.12;speechSynthesis.speak(u)}
 function say(t){$("#bubble").textContent=t;speak(t)}
 function add(role,t){const d=document.createElement("div");d.className="msg "+(role==="me"?"me":"her");d.textContent=(role==="me"?"你：":"龙娘：")+t;$("#history").appendChild(d);$("#history").scrollTop=$("#history").scrollHeight;try{localStorage.setItem(HK,JSON.stringify([...$("#history").children].map(x=>({r:x.classList.contains("me")?"me":"her",t:x.textContent.replace(/^(你：|龙娘：)/,"")})).slice(-40)))}catch(e){}}
 function load(){try{const a=JSON.parse(localStorage.getItem(HK)||"[]");if(a.length){$("#history").innerHTML="";a.forEach(x=>{const d=document.createElement("div");d.className="msg "+x.r;d.textContent=(x.r==="me"?"你：":"龙娘：")+x.t;$("#history").appendChild(d)})}}catch(e){}}
 function endpoint(){return $("#endpoint").value.trim()||DEFAULT_ENDPOINT}
-function loadConf(){try{const saved=localStorage.getItem("dragon-days-endpoint-v016");if(saved)$("#endpoint").value=saved;else $("#endpoint").value=DEFAULT_ENDPOINT;$("#publishableKey").value=localStorage.getItem("dragon-days-publishable-key")||""}catch(e){$("#endpoint").value=DEFAULT_ENDPOINT}$("#status").textContent="已预填 Supabase 地址；请填写 Publishable key"}
+function loadConf(){try{const saved=localStorage.getItem("dragon-days-endpoint-v016");const corrected=saved?saved.replace("drgzipppkzpqntqkuirwa","drgzippkzpqntqkuirwa"):DEFAULT_ENDPOINT;$("#endpoint").value=corrected;$("#publishableKey").value=localStorage.getItem("dragon-days-publishable-key")||"";if(saved&&saved!==corrected)localStorage.setItem("dragon-days-endpoint-v016",corrected)}catch(e){$("#endpoint").value=DEFAULT_ENDPOINT}$("#status").textContent="Supabase 地址已预填；连接设置会保留在本机"}
 $("#save").onclick=()=>{const url=endpoint(),key=$("#publishableKey").value.trim();if(!/^https:\/\//i.test(url)){alert("函数地址必须使用 HTTPS");return}if(!key){alert("请填写 Supabase Publishable key（sb_publishable_...）");return}try{localStorage.setItem("dragon-days-endpoint-v016",url);localStorage.setItem("dragon-days-publishable-key",key)}catch(e){}$("#status").textContent="连接设置已保存在本机，可以发送测试消息"};
 async function send(){const msg=$("#msg").value.trim();if(!msg)return;const url=endpoint(),key=$("#publishableKey").value.trim();$("#msg").value="";add("me",msg);$("#send").disabled=true;$("#status").textContent="龙娘正在思考…";try{if(!url)throw new Error("尚未设置 Supabase 函数地址");if(!key)throw new Error("请先在 AI 连接设置中填写并保存 Supabase Publishable key");const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","apikey":key},body:JSON.stringify({message:msg})});let data={};try{data=await r.json()}catch(e){throw new Error("后端返回的不是有效 JSON")};if(!r.ok)throw new Error(data.error||"请求失败 "+r.status);if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("后端没有返回有效的 reply 字段");say(data.reply.trim());add("her",data.reply.trim());$("#status").textContent="Supabase 已连接 · 回复成功"}catch(e){const fallback="我暂时没能收到后端回复。检查函数地址、Supabase 日志和跨域设置后再试试。💜";say(fallback);add("her",fallback);$("#status").textContent="连接失败："+e.message}finally{$("#send").disabled=false}}
 $("#send").onclick=send;$("#msg").onkeydown=e=>{if(e.key==="Enter")send()};
